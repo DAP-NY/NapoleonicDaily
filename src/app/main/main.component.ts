@@ -13,6 +13,7 @@ export class MainComponent implements OnInit {
   public myFactsService: FactsService;
   public showInput: boolean = false;
   public isLoaded: boolean = false;
+  public randomFact: number;
   public nameFormControl: FormControl;
 
   constructor(myFactsService: FactsService) {
@@ -21,7 +22,8 @@ export class MainComponent implements OnInit {
 
   ngOnInit(): void {
     this.nameFormControl = new FormControl({ value: '', disabled: false }, Validators.required);
-    this.myFactsService.getService({table: 'FACTS'}).subscribe(data => {
+    this.randomFact = this.getRandomInt(1,4);
+    this.myFactsService.getService({table: 'FACTS',id: this.randomFact }).subscribe(data => {
       this.factsArray = data;
       this.isLoaded = true;
     });
@@ -30,9 +32,15 @@ export class MainComponent implements OnInit {
 
   getImageLink(): string {
     console.log(this.factsArray);
-    const link = this.factsArray[2].IMAGE_LINKS;
+    const link = this.factsArray[0].IMAGE_LINKS;
     console.log(link);
     return link;
+  }
+
+  getRandomInt(min: number, max: number): number {
+    min = Math.ceil(min);
+    max = Math.floor(max);
+    return Math.floor(Math.random() * (max - min + 1)) + min;
   }
 
 }
