@@ -1,6 +1,10 @@
-<div *ngIf="isLoaded">
- <img [src]="getImageLink()" referrerpolicy="no-referrer" alt="">
-<span [innerHTML]="factsArray[2].CONTENT"></span>
+<div class="MainBody" *ngIf="isLoaded">
+    <h1 class="factTitle">{{ factsArray[0].FACT_TITLE }}</h1>
+    <div class="imageContainer">
+        <img class="factImage" [src]="getImageLink()" referrerpolicy="no-referrer" alt="">
+    </div>
+    <div class="contentContainer">
+        <span class="factContent" [innerHTML]="factsArray[0].CONTENT"></span>
+    </div>
 </div>
-
 

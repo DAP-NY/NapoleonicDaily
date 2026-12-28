@@ -21,16 +21,15 @@ export class MainComponent implements OnInit {
 
   ngOnInit(): void {
     this.nameFormControl = new FormControl({ value: '', disabled: false }, Validators.required);
-    this.myFactsService.getService({table: 'FACTS'}).subscribe(data => {
+    this.myFactsService.getRandomFact().subscribe(data => {
       this.factsArray = data;
-      this.isLoaded = true;
+      this.isLoaded = data.length > 0;
     });
-    console.log(this.factsArray);
   }
 
   getImageLink(): string {
     console.log(this.factsArray);
-    const link = this.factsArray[2].IMAGE_LINKS;
+    const link = this.factsArray[0].IMAGE_LINKS;
     console.log(link);
     return link;
   }

@@ -1,0 +1,9 @@
+.body {
+// fill the window, less the browser's default 8px page margins
+min-height: calc(100vh - 16px);
+margin: 0px;
+}
+
+.MainContainer{
+    //height:100vh;
+}

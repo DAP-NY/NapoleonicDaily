@@ -17,6 +17,10 @@ export class FactsService {
     return this.http.post<any>('http://localhost:8080/retrieveFacts', table);
   }
 
+  public getRandomFact() {
+    return this.http.get<any[]>('http://localhost:8080/randomFact');
+  }
+
   public postData(requestData: any) {
     console.log('posting');
     return this.http.post<any>('http://localhost:8080/insertData', requestData);

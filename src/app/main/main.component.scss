@@ -1,0 +1,77 @@
+:host {
+    display: block;
+    padding: 8px 16px 48px;
+}
+
+// parchment panel with a double gold frame
+.MainBody {
+    box-sizing: border-box;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: clamp(20px, 5vw, 52px);
+    background-color: #fbf4e2;
+    border: 1px solid #a8843a;
+    outline: 1px solid #a8843a;
+    outline-offset: -8px;
+    box-shadow: 0 12px 36px rgba(43, 33, 24, 0.4);
+    color: #2b2118;
+}
+
+.factTitle {
+    margin: 0 0 28px;
+    color: #6b1420;
+    font-family: 'Bodoni Moda', Didot, 'Bodoni MT', Georgia, serif;
+    font-size: clamp(1.75rem, 5vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+
+    // short gold rule under the title
+    &::after {
+        content: '';
+        display: block;
+        width: 96px;
+        margin: 20px auto 0;
+        border-top: 3px double #a8843a;
+    }
+}
+
+.imageContainer {
+    //background-color: blueviolet;
+    display: flex;
+    justify-content: center;
+}
+.factImage{
+    //background-color: azure;
+    max-width: 100%;
+    max-height: 50vh;
+}
+
+.factContent {
+    margin-top: 28px;
+    display: block;
+    //background-color: aquamarine;
+    font-family: 'GFS Didot', Didot, Georgia, serif;
+    font-size: 1.175rem;
+    line-height: 1.7;
+
+    // the paragraphs come from the database, so they need ::ng-deep to be styled
+    ::ng-deep p {
+        margin: 0 0 0.9em;
+        text-indent: 2em;
+
+        &:first-of-type {
+            text-indent: 0;
+        }
+
+        &:first-of-type::first-letter {
+            float: left;
+            padding: 0.06em 0.1em 0 0;
+            color: #6b1420;
+            font-family: 'Bodoni Moda', Didot, 'Bodoni MT', Georgia, serif;
+            font-size: 3.4em;
+            line-height: 0.8;
+        }
+    }
+}
